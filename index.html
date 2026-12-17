@@ -17,9 +17,10 @@ canvas{display:block;background:#fff9fb;border-radius:14px;max-width:100%}
 .pad{margin-top:12px;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,54px);gap:8px;justify-content:center}
 .cb{background:#e0fbf4;border:2px solid #7ae5c8;border-radius:14px;font-size:20px;color:#2ba889;font-weight:700;box-shadow:0 3px 0 #7ae5c8}
 .cb:active{background:#ffe4ec;border-color:#ff9ebb;color:#e85d88}
-.modal{position:fixed;inset:0;background:rgba(74,53,65,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.card{width:100%;max-width:380px;background:linear-gradient(160deg,#fff5f8,#eefcf8,#ffe8f1);border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 18px 40px rgba(232,93,136,.35),0 0 0 4px #fff,0 0 0 8px #7ae5c8}
-.info{background:#fff;border:2px dashed #ff9ebb;border-radius:16px;padding:12px 14px;margin:12px 0;text-align:left;font-size:14.5px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(74,53,65,.68);display:none;align-items:center;justify-content:center;padding:14px;z-index:50;overflow-y:auto}
+.card{width:100%;max-width:390px;background:linear-gradient(160deg,#fff5f8,#eefcf8,#ffe8f1);border-radius:26px;padding:20px 16px;text-align:center;box-shadow:0 18px 40px rgba(232,93,136,.35),0 0 0 4px #fff,0 0 0 8px #7ae5c8;margin:auto}
+.info{background:#fff;border:2px dashed #ff9ebb;border-radius:16px;padding:11px 13px;margin:10px 0 12px;text-align:left;font-size:14px;line-height:1.65}
+.wish-box{background:rgba(255,255,255,.78);border-radius:14px;padding:11px 12px;margin-bottom:14px;text-align:justify;font-size:13.2px;line-height:1.6;color:#5a424f;border:1px solid #ffd1e0}
 </style>
 </head>
 <body>
@@ -46,17 +47,21 @@ canvas{display:block;background:#fff9fb;border-radius:14px;max-width:100%}
 </div>
 <div id="md" class="modal">
   <div class="card">
-    <div style="font-size:22px">🌸🌿🌷🌼</div>
-    <div style="display:inline-block;background:#e0fbf4;color:#2ba889;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin:6px 0">🎉 MỞ KHÓA THÀNH CÔNG 🎉</div>
-    <h2 style="color:#e85d88;margin:4px 0;font-size:24px">Thiệp Mời Kỷ Yếu</h2>
-    <div style="font-weight:700;color:#3d6b5e;font-size:16px">Của <span style="color:#e85d88;background:#ffe3ec;padding:2px 8px;border-radius:8px">Minh Phượng 💖</span></div>
+    <div style="font-size:20px">🌸🌿🌷🌼🌸</div>
+    <div style="display:inline-block;background:#e0fbf4;color:#2ba889;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:700;margin:5px 0">🎉 MỞ KHÓA THÀNH CÔNG 🎉</div>
+    <h2 style="color:#e85d88;margin:2px 0 4px;font-size:23px">Thiệp Mời Kỷ Yếu</h2>
+    <div style="font-weight:700;color:#3d6b5e;font-size:15.5px">Của <span style="color:#e85d88;background:#ffe3ec;padding:2px 9px;border-radius:8px">Minh Phượng 💖</span></div>
     <div class="info">
       <div>📅 <b>Ngày:</b> Chủ Nhật, ngày 20/12/2026</div>
       <div>⏰ <b>Thời gian:</b> 09:00 – 11:00 sáng</div>
       <div>📍 <b>Địa điểm:</b> Trường THPT Cửa Ông 2</div>
     </div>
-    <p style="font-size:13px;font-style:italic;color:#6b5360;margin:0 0 14px">"Sự có mặt của bạn sẽ làm thanh xuân của Phượng thêm trọn vẹn và rực rỡ hơn! Hẹn gặp bạn nhé 🌸✨"</p>
-    <button type="button" id="cl" class="btn" style="background:linear-gradient(135deg,#43c6a3,#7ae5c8)">Chơi tiếp cho vui 🍓</button>
+    <div class="wish-box">
+      Gửi bạn thương mến,<br>
+      Phượng thật sự rất quý bạn và trân trọng tất cả những kỷ niệm chúng mình đã có cùng nhau. Trong khoảnh khắc thanh xuân đặc biệt này, Phượng rất mong có sự hiện diện của bạn để cùng lưu giữ những bức hình thật đẹp.<br>
+      Nếu hôm đó bạn bận hoặc có việc đột xuất không đến được thì cũng đừng áy náy nhé, vì với Phượng, được gửi tấm thiệp nhỏ này tới bạn đã là một niềm vui rất lớn rồi! 🌸✨
+    </div>
+    <button type="button" id="cl" class="btn" style="background:linear-gradient(135deg,#43c6a3,#7ae5c8);padding:10px 22px;font-size:15px">Chơi tiếp cho vui 🍓</button>
   </div>
 </div>
 <script>
