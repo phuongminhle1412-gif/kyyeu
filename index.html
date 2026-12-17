@@ -1,102 +1,80 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Thiệp Mời Kỷ Yếu - Minh Phượng</title>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; min-height: 100vh; font-family: sans-serif; color: #4a3541;
-      background: linear-gradient(135deg, #ffd6e7 0%, #dcfaf2 50%, #ffe6f0 100%);
-      display: flex; align-items: center; justify-content: center; padding: 12px;
-    }
-    .container {
-      width: 100%; max-width: 400px; background: #fffdfa; border-radius: 26px;
-      padding: 16px; box-shadow: 0 12px 30px rgba(232,93,136,0.2), 0 0 0 4px #fff, 0 0 0 7px #ff9ebb;
-      text-align: center;
-    }
-    h1 { font-size: 22px; color: #e85d88; margin: 4px 0; }
-    .sub { font-size: 13.5px; color: #3d7a6a; margin: 0 0 10px; font-weight: 600; }
-    .bar {
-      display: flex; justify-content: space-between; background: linear-gradient(90deg, #ffe4ec, #e0fbf4);
-      padding: 8px 14px; border-radius: 99px; margin-bottom: 10px; border: 2px dashed #ff9ebb; font-weight: 700; font-size: 14px;
-    }
-    .box {
-      position: relative; display: inline-block; border-radius: 18px; padding: 5px;
-      background: linear-gradient(135deg, #ff9ebb, #7ae5c8);
-    }
-    canvas { display: block; background: #fff9fb; border-radius: 14px; max-width: 100%; }
-    .ov {
-      position: absolute; inset: 5px; background: rgba(255,250,252,0.95); border-radius: 14px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; z-index: 10;
-    }
-    .ov.hide { display: none; }
-    .btn {
-      background: linear-gradient(135deg, #ff7aa2, #ff9ebb); color: #fff; border: none;
-      padding: 12px 26px; border-radius: 99px; font-size: 16px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(232,93,136,0.35);
-    }
-    .pad {
-      margin-top: 12px; display: grid; grid-template-columns: repeat(3, 64px);
-      grid-template-rows: repeat(2, 54px); gap: 8px; justify-content: center;
-    }
-    .cbtn {
-      background: #e0fbf4; border: 2px solid #7ae5c8; border-radius: 14px; font-size: 20px;
-      color: #2ba889; font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 #7ae5c8;
-    }
-    .cbtn:active { transform: translateY(2px); background: #ffe4ec; border-color: #ff9ebb; color: #e85d88; }
-    .up { grid-column: 2; grid-row: 1; }
-    .lt { grid-column: 1; grid-row: 2; }
-    .dn { grid-column: 2; grid-row: 2; }
-    .rt { grid-column: 3; grid-row: 2; }
-    .modal {
-      position: fixed; inset: 0; background: rgba(74,53,65,0.65); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal.show { display: flex; }
-    .card {
-      width: 100%; max-width: 380px; background: linear-gradient(160deg, #fff5f8, #eefcf8, #ffe8f1);
-      border-radius: 26px; padding: 22px 18px; text-align: center;
-      box-shadow: 0 18px 40px rgba(232,93,136,0.35), 0 0 0 4px #fff, 0 0 0 8px #7ae5c8;
-    }
-    .info {
-      background: #fff; border: 2px dashed #ff9ebb; border-radius: 16px; padding: 12px 14px;
-      margin: 12px 0; text-align: left; font-size: 14.5px; line-height: 1.7;
-    }
-    .btn-mint {
-      background: linear-gradient(135deg, #43c6a3, #7ae5c8); color: #fff; border: none;
-      padding: 10px 22px; border-radius: 99px; font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Thiệp Mời Kỷ Yếu - Minh Phượng</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:sans-serif;color:#4a3541;background:linear-gradient(135deg,#ffd6e7,#dcfaf2,#ffe6f0);display:flex;align-items:center;justify-content:center;padding:12px}
+.box{width:100%;max-width:390px;background:#fffdfa;border-radius:26px;padding:16px;box-shadow:0 12px 30px rgba(232,93,136,.2),0 0 0 4px #fff,0 0 0 7px #ff9ebb;text-align:center}
+h1{font-size:21px;color:#e85d88;margin:4px 0}
+.bar{display:flex;justify-content:space-between;background:linear-gradient(90deg,#ffe4ec,#e0fbf4);padding:8px 14px;border-radius:99px;margin:10px 0;border:2px dashed #ff9ebb;font-weight:700;font-size:14px}
+.wrap{position:relative;display:inline-block;border-radius:18px;padding:5px;background:linear-gradient(135deg,#ff9ebb,#7ae5c8)}
+canvas{display:block;background:#fff9fb;border-radius:14px;max-width:100%}
+.ov{position:absolute;inset:5px;background:rgba(255,250,252,.95);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;z-index:10}
+.btn{background:linear-gradient(135deg,#ff7aa2,#ff9ebb);color:#fff;border:none;padding:12px 26px;border-radius:99px;font-size:16px;font-weight:700;cursor:pointer}
+.pad{margin-top:12px;display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,54px);gap:8px;justify-content:center}
+.cb{background:#e0fbf4;border:2px solid #7ae5c8;border-radius:14px;font-size:20px;color:#2ba889;font-weight:700;box-shadow:0 3px 0 #7ae5c8}
+.cb:active{background:#ffe4ec;border-color:#ff9ebb;color:#e85d88}
+.modal{position:fixed;inset:0;background:rgba(74,53,65,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.card{width:100%;max-width:380px;background:linear-gradient(160deg,#fff5f8,#eefcf8,#ffe8f1);border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 18px 40px rgba(232,93,136,.35),0 0 0 4px #fff,0 0 0 8px #7ae5c8}
+.info{background:#fff;border:2px dashed #ff9ebb;border-radius:16px;padding:12px 14px;margin:12px 0;text-align:left;font-size:14.5px;line-height:1.7}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div style="font-size:20px;letter-spacing:4px;">🌸🌿🌷🌼🌸</div>
-    <h1>Săn Trái Cây Mở Thiệp</h1>
-    <p class="sub">Đạt <strong>10 điểm</strong> để mở thiệp mời kỷ yếu nhé!</p>
-    <div class="bar">
-      <span style="color:#e85d88;">🍓 Điểm: <b id="sc">0</b> / 10</span>
-      <span style="color:#2ba889;">✨ Kỷ lục: <b id="hi">0</b></span>
-    </div>
-    <div class="box">
-      <canvas id="cv" width="320" height="320"></canvas>
-      <div id="ov" class="ov">
-        <div style="font-size:34px;margin-bottom:6px;">🐍🌸🍓</div>
-        <h2 id="ot" style="margin:0 0 6px;color:#e85d88;font-size:19px;">Sẵn sàng chưa nào?</h2>
-        <p id="od" style="margin:0 0 14px;font-size:13.5px;line-height:1.4;">Ăn trái cây đạt 10 điểm để mở khóa thiệp kỷ yếu của Minh Phượng nhé!</p>
-        <button type="button" id="st" class="btn">Bắt đầu chơi 💖</button>
-      </div>
-    </div>
-    <div class="pad">
-      <button type="button" class="cbtn up" onclick="dir(0,-1)">▲</button>
-      <button type="button" class="cbtn lt" onclick="dir(-1,0)">◀</button>
-      <button type="button" class="cbtn dn" onclick="dir(0,1)">▼</button>
-      <button type="button" class="cbtn rt" onclick="dir(1,0)">▶</button>
+<div class="box">
+  <div style="font-size:20px;letter-spacing:4px">🌸🌿🌷🌼🌸</div>
+  <h1>Săn Trái Cây Mở Thiệp</h1>
+  <div style="font-size:13.5px;color:#3d7a6a;font-weight:600">Đạt <b>10 điểm</b> để mở thiệp mời kỷ yếu nhé!</div>
+  <div class="bar"><span style="color:#e85d88">🍓 Điểm: <b id="sc">0</b> / 10</span><span style="color:#2ba889">✨ Kỷ lục: <b id="hi">0</b></span></div>
+  <div class="wrap">
+    <canvas id="cv" width="320" height="320"></canvas>
+    <div id="ov" class="ov">
+      <div style="font-size:34px;margin-bottom:6px">🐍🌸🍓</div>
+      <h2 id="ot" style="margin:0 0 6px;color:#e85d88;font-size:19px">Sẵn sàng chưa nào?</h2>
+      <p id="od" style="margin:0 0 14px;font-size:13.5px;line-height:1.4">Ăn trái cây đạt 10 điểm để mở khóa thiệp kỷ yếu của Minh Phượng nhé!</p>
+      <button type="button" id="st" class="btn">Bắt đầu chơi 💖</button>
     </div>
   </div>
-
-  <div id="md" class="modal">
-    <div class="card">
-      <div style="font-size:22px;">🌸🌿🌷🌼</div>
-      <div style="display:inline-block;background:#e0fbf4;color:#2ba889;padding:4px 12px;border-radius:9
+  <div class="pad">
+    <button type="button" class="cb" style="grid-column:2;grid-row:1" id="u">▲</button>
+    <button type="button" class="cb" style="grid-column:1;grid-row:2" id="l">◀</button>
+    <button type="button" class="cb" style="grid-column:2;grid-row:2" id="d">▼</button>
+    <button type="button" class="cb" style="grid-column:3;grid-row:2" id="r">▶</button>
+  </div>
+</div>
+<div id="md" class="modal">
+  <div class="card">
+    <div style="font-size:22px">🌸🌿🌷🌼</div>
+    <div style="display:inline-block;background:#e0fbf4;color:#2ba889;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;margin:6px 0">🎉 MỞ KHÓA THÀNH CÔNG 🎉</div>
+    <h2 style="color:#e85d88;margin:4px 0;font-size:24px">Thiệp Mời Kỷ Yếu</h2>
+    <div style="font-weight:700;color:#3d6b5e;font-size:16px">Của <span style="color:#e85d88;background:#ffe3ec;padding:2px 8px;border-radius:8px">Minh Phượng 💖</span></div>
+    <div class="info">
+      <div>📅 <b>Ngày:</b> Chủ Nhật, ngày 20/12/2026</div>
+      <div>⏰ <b>Thời gian:</b> 09:00 – 11:00 sáng</div>
+      <div>📍 <b>Địa điểm:</b> Trường THPT Cửa Ông 2</div>
+    </div>
+    <p style="font-size:13px;font-style:italic;color:#6b5360;margin:0 0 14px">"Sự có mặt của bạn sẽ làm thanh xuân của Phượng thêm trọn vẹn và rực rỡ hơn! Hẹn gặp bạn nhé 🌸✨"</p>
+    <button type="button" id="cl" class="btn" style="background:linear-gradient(135deg,#43c6a3,#7ae5c8)">Chơi tiếp cho vui 🍓</button>
+  </div>
+</div>
+<script>
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),scEl=document.getElementById('sc'),hiEl=document.getElementById('hi'),ov=document.getElementById('ov'),ot=document.getElementById('ot'),od=document.getElementById('od'),md=document.getElementById('md'),st=document.getElementById('st');
+var gs=20,tc=16,fr=['🍎','🍓','🍑','🍒','🍇','🍊','🍉'],sn=[],fd={x:8,y:8},cf='🍓',dx=1,dy=0,ndx=1,ndy=0,sc=0,hi=0,tm=null,run=false,ok=false;
+function sp(){var v=false;while(!v){fd.x=Math.floor(Math.random()*tc);fd.y=Math.floor(Math.random()*tc);v=!sn.some(function(s){return s.x===fd.x&&s.y===fd.y})}cf=fr[Math.floor(Math.random()*fr.length)]}
+function draw(){for(var r=0;r<tc;r++)for(var c=0;c<tc;c++){ctx.fillStyle=(r+c)%2===0?'#fff7fa':'#eefcf8';ctx.fillRect(c*gs,r*gs,gs,gs)}ctx.font='16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(cf,fd.x*gs+10,fd.y*gs+11);for(var i=0;i<sn.length;i++){ctx.fillStyle=i===0?'#ff6b9d':(i%2===1?'#7ae5c8':'#ffb3c6');ctx.fillRect(sn[i].x*gs+1,sn[i].y*gs+1,gs-2,gs-2)}}
+function step(){dx=ndx;dy=ndy;var h={x:sn[0].x+dx,y:sn[0].y+dy};if(h.x<0||h.x>=tc||h.y<0||h.y>=tc||sn.some(function(s){return s.x===h.x&&s.y===h.y})){run=false;clearInterval(tm);ot.textContent='Ối, đụng tường rồi! 🌸';od.textContent='Bạn ghi được '+sc+' điểm. Thử lại để đạt 10 điểm mở thiệp nhé!';st.textContent='Chơi lại ngay 🔄';ov.style.display='flex';return}sn.unshift(h);if(h.x===fd.x&&h.y===fd.y){sc++;scEl.textContent=sc;if(sc>hi){hi=sc;hiEl.textContent=hi}if(sc===10&&!ok){ok=true;run=false;clearInterval(tm);draw();md.style.display='flex';return}sp()}else sn.pop();draw()}
+function go(){sn=[{x:7,y:8},{x:6,y:8},{x:5,y:8}];dx=1;dy=0;ndx=1;ndy=0;sc=0;ok=false;scEl.textContent='0';ov.style.display='none';sp();draw();clearInterval(tm);run=true;tm=setInterval(step,160)}
+function dir(x,y){if(!run)return;if(x===0&&y===-1&&dy!==1){ndx=0;ndy=-1}if(x===0&&y===1&&dy!==-1){ndx=0;ndy=1}if(x===-1&&y===0&&dx!==1){ndx=-1;ndy=0}if(x===1&&y===0&&dx!==-1){ndx=1;ndy=0}}
+st.addEventListener('click',go);
+document.getElementById('cl').addEventListener('click',function(){md.style.display='none';run=true;tm=setInterval(step,160)});
+document.getElementById('u').addEventListener('click',function(){dir(0,-1)});
+document.getElementById('d').addEventListener('click',function(){dir(0,1)});
+document.getElementById('l').addEventListener('click',function(){dir(-1,0)});
+document.getElementById('r').addEventListener('click',function(){dir(1,0)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowUp')dir(0,-1);if(e.key==='ArrowDown')dir(0,1);if(e.key==='ArrowLeft')dir(-1,0);if(e.key==='ArrowRight')dir(1,0)});
+draw();
+</script>
+</body>
+</html>
